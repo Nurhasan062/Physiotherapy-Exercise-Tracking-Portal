@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Physiotherapy Exercise Tracking Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>PhysioPortal</h1>
+      <div class="header-info">
+        <h2 id="CSE">CSE326 Project</h2>
+        <p id="today-date"></p>
+        <p id="current-time"></p>
+      </div>
+    </header>
+
+    <nav class="role-menu">
+      <button class="role-button active" data-role="patient">Patient</button>
+      <button class="role-button" data-role="staff">Therapist / Admin</button>
+    </nav>
+
+    <main class="container" id="page-content"></main>
+    <div id="toast" class="toast"></div>
+
+    <div id="exercise-data" hidden>
+      <div
+        data-name="Squats"
+        data-instructions="3 sets of 10 repetitions"
+        data-minutes="5"
+      ></div>
+      <div
+        data-name="Push-ups"
+        data-instructions="3 sets of 8 repetitions"
+        data-minutes="8"
+      ></div>
+      <div
+        data-name="Cobra Stretch"
+        data-instructions="2 sets of 12 repetitions"
+        data-minutes="7"
+      ></div>
+      <div
+        data-name="Neck Side Stretch"
+        data-instructions="Hold for 20 seconds on each side"
+        data-minutes="4"
+      ></div>
+    </div>
+
+    <div id="patient-data" hidden>
+      <div data-name="Aayan Mahajan" data-focus="Body Pain"></div>
+    </div>
+
+    <template id="patient-view">
+      <div class="page-heading">
+        <h2>My Exercise Plan</h2>
+        <p>Welcome, <span data-field="patient-name"></span></p>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Today</h3>
+          <div class="stat" data-field="percent"></div>
+          <p data-field="today-progress"></p>
+        </div>
+        <div class="card">
+          <h3>Assigned exercises</h3>
+          <div class="stat" data-field="exercise-count"></div>
+        </div>
+        <div class="card">
+          <h3>Reminder</h3>
+          <p data-field="reminder-status"></p>
+        </div>
+      </div>
+      <section class="card">
+        <h3>Exercise instructions</h3>
+        <div class="exercise-list" data-field="exercise-list"></div>
+      </section>
+      <section class="card">
+        <h2>Progress history</h2>
+        <div data-field="history"></div>
+      </section>
+      <div class="two-columns">
+        <section class="card">
+          <h2>Notes</h2>
+          <form data-form="note">
+            <label>New note<textarea name="note" required></textarea></label>
+            <button class="button">Save note</button>
+          </form>
+          <div data-field="notes"></div>
+        </section>
+        <section class="card">
+          <h2>Reminders</h2>
+          <label
+            ><input data-field="reminder" type="checkbox" /> Enable
+            reminders</label
+          >
+        </section>
+      </div>
+      <section class="card">
+        <h2>Report</h2>
+        <p>Total completions: <span data-field="total-completions"></span></p>
+        <button class="button" data-action="print">Print report</button>
+      </section>
+    </template>
+
+    <template id="staff-view">
+      <div class="page-heading">
+        <h2>Therapist / Admin</h2>
+        <p>Manage exercise plans and review patient progress.</p>
+        <button class="button" data-action="print">Print report</button>
+      </div>
+      <div data-field="patients"></div>
+    </template>
+
+    <template id="patient-card">
+      <section class="card">
+        <h3 data-field="name"></h3>
+        <p class="muted" data-field="focus"></p>
+        <p data-field="progress"></p>
+        <div data-field="assigned"></div>
+        <form class="assign-form" data-form="assignment">
+          <label
+            >Exercise
+            <select name="exercise" data-field="exercise-options"></select>
+          </label>
+          <label
+            >Schedule
+            <select name="schedule">
+              <option value="daily">Every day</option>
+              <option value="weekdays">Weekdays</option>
+              <option value="weekends">Weekends</option>
+              <option value="alternate">Monday, Wednesday, Friday</option>
+            </select>
+          </label>
+          <button class="button">Assign exercise</button>
+        </form>
+      </section>
+    </template>
+
+    <template id="exercise-card">
+      <div class="exercise-card">
+        <div>
+          <h3 data-field="name"></h3>
+          <p>
+            <span data-field="instructions"></span> ·
+            <span data-field="minutes"></span> minutes
+          </p>
+          <p class="muted">Schedule: <span data-field="schedule"></span></p>
+        </div>
+        <button class="done-button" data-action="complete">
+          Mark complete
+        </button>
+        <strong data-field="status" hidden></strong>
+      </div>
+    </template>
+
+    <template id="history-row">
+      <div class="history-row">
+        <span data-field="name"></span>
+        <strong data-field="date"></strong>
+      </div>
+    </template>
+
+    <template id="note-row">
+      <div class="note-row">
+        <div>
+          <strong data-field="date"></strong>
+          <p data-field="text"></p>
+        </div>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
