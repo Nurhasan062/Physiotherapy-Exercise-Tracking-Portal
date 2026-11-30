@@ -10,8 +10,8 @@
 | S.No | Name              | Registration Number |
 | :--- | :---------------- | :------------------ |
 | 1    | Sk Nurhasan       | 12614701            |
-| 2    | Aayan Mahajan     | 126xxxx             |
-| 3    | Lalit Mohan Bhatt | 126xxxx             |
+| 2    | Aayan Mahajan     | 12614418             |
+| 3    | Lalit Mohan Bhatt | 12614528             |
 
 ---
 
