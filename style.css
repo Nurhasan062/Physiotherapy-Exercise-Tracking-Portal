@@ -1,0 +1,254 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #26342c;
+  background: #f2f6f3;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: white;
+  border-bottom: 1px solid #dfe7e1;
+}
+
+.header h1,
+.header-info h2,
+.header-info p {
+  margin: 0;
+}
+.header h1 {
+  color: #245c49;
+}
+.header-info {
+  text-align: right;
+}
+.header-info h2 {
+  color: #4d6457;
+  font-size: 12px;
+}
+.header-info p {
+  margin: 3px 0 0;
+  font-weight: bold;
+  font-size: 12px;
+  padding: 2px;
+}
+
+.role-menu {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #eaf1ec;
+}
+
+.role-button,
+.button,
+.done-button {
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.role-button {
+  background: white;
+  color: #4d6457;
+}
+.role-button.active,
+.role-button:hover {
+  background: #245c49;
+  color: white;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-heading {
+  margin-bottom: 16px;
+}
+.page-heading h2,
+.page-heading p {
+  margin: 6px 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card {
+  margin-bottom: 16px;
+  padding: 16px;
+  background: white;
+  border: 1px solid #dde7df;
+  border-radius: 8px;
+}
+
+.card h2,
+.card h3 {
+  margin-top: 0;
+}
+
+.stat {
+  color: #245c49;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.exercise-list,
+.patient-list {
+  display: grid;
+  gap: 10px;
+}
+
+.exercise-card,
+.patient-row,
+.history-row,
+.note-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e2e9e3;
+  border-radius: 7px;
+  background: white;
+}
+
+.exercise-card h3,
+.exercise-card p {
+  margin: 4px 0;
+}
+.muted {
+  color: #748078;
+}
+
+.done-button {
+  min-width: 110px;
+  background: #245c49;
+  color: white;
+}
+
+.done-button:disabled {
+  background: #dce5df;
+  color: #66736b;
+  cursor: default;
+}
+
+.progress-bar {
+  height: 12px;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #dde7df;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #4d8067;
+}
+
+.button {
+  background: #245c49;
+  color: white;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 12px;
+}
+
+label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #ccd7cf;
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.assign-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e9e3;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  display: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #26342c;
+  color: white;
+  transform: translateX(-50%);
+}
+
+.toast.show {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .header,
+  .role-menu {
+    flex-wrap: wrap;
+  }
+
+  .card-grid,
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-card,
+  .patient-row,
+  .history-row {
+    align-items: flex-start;
+  }
+  .container {
+    padding: 16px;
+  }
+}
+
+@media print {
+  .header,
+  .role-menu,
+  .toast,
+  .button {
+    display: none;
+  }
+
+  body {
+    background: white;
+  }
+  .container {
+    max-width: none;
+  }
+}
